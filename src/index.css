@@ -1,0 +1,272 @@
+/* Xbox-style CSS Variables */
+:root {
+  --xbox-green: #7cb342;
+  --xbox-green-dark: #689f38;
+  --xbox-green-darker: #558b2f;
+  --xbox-silver: #c0c0c0;
+  --xbox-silver-light: #e0e0e0;
+  --xbox-silver-dark: #a0a0a0;
+  --xbox-black: #000000;
+  --xbox-dark-gray: #1a1a1a;
+  --xbox-medium-gray: #333333;
+  --xbox-light-gray: #666666;
+  --xbox-text-light: #cccccc;
+  --xbox-text-dark: #333333;
+}
+
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--xbox-text-light);
+  background: 
+    radial-gradient(ellipse at center top, #2a2a2a 0%, #1a1a1a 40%, #000000 100%),
+    linear-gradient(45deg, rgba(124,179,66,0.03) 0%, transparent 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Typography matching Xbox design */
+h1 {
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-weight: bold;
+}
+
+h2 {
+  font-size: 16px;
+  line-height: 1.3;
+  margin: 0 0 12px 0;
+  font-weight: bold;
+}
+
+h3 {
+  font-size: 14px;
+  line-height: 1.3;
+  margin: 15px 0 8px 0;
+  font-weight: bold;
+}
+
+p {
+  margin: 0 0 10px 0;
+}
+
+/* Links with Xbox green accent */
+a {
+  color: var(--xbox-green);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--xbox-green-dark);
+  text-decoration: underline;
+}
+
+a:visited {
+  color: #8bc34a;
+}
+
+/* Form elements with Xbox styling */
+input[type="file"] {
+  background: linear-gradient(to bottom, #333 0%, #222 100%);
+  border: 2px solid #555;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: #ccc;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+input[type="file"]:hover {
+  border-color: var(--xbox-green);
+  background: linear-gradient(to bottom, #444 0%, #333 100%);
+}
+
+input[type="file"]:focus {
+  outline: 2px solid var(--xbox-green);
+  outline-offset: 2px;
+}
+
+button {
+  font-family: "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Utility classes */
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.xbox-text {
+  color: var(--xbox-green);
+  font-weight: bold;
+}
+
+.silver-text {
+  color: var(--xbox-silver);
+}
+
+.dark-text {
+  color: var(--xbox-text-dark);
+}
+
+.small-text {
+  font-size: 10px;
+}
+
+.large-text {
+  font-size: 14px;
+}
+
+/* Xbox-style animations */
+@keyframes xbox-glow {
+  0%, 100% { 
+    box-shadow: 0 0 5px rgba(124,179,66,0.3); 
+  }
+  50% { 
+    box-shadow: 0 0 20px rgba(124,179,66,0.6), 0 0 30px rgba(124,179,66,0.3); 
+  }
+}
+
+.xbox-glow {
+  animation: xbox-glow 2s ease-in-out infinite;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.slide-in {
+  animation: slide-in 0.5s ease-out;
+}
+
+/* Selection styling with Xbox green */
+::selection {
+  background: var(--xbox-green);
+  color: white;
+}
+
+::-moz-selection {
+  background: var(--xbox-green);
+  color: white;
+}
+
+/* Custom scrollbar with Xbox styling */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--xbox-dark-gray);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--xbox-medium-gray) 0%, var(--xbox-light-gray) 100%);
+  border-radius: 6px;
+  border: 1px solid var(--xbox-medium-gray);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, var(--xbox-green) 0%, var(--xbox-green-dark) 100%);
+}
+
+/* Focus styling for accessibility */
+button:focus,
+input:focus,
+.nav-tab:focus {
+  outline: 2px solid var(--xbox-green);
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white;
+    color: black;
+    font-size: 11px;
+  }
+  
+  .no-print {
+    display: none;
+  }
+  
+  .main-container {
+    background: white;
+  }
+  
+  .header {
+    background: #f0f0f0;
+    color: black;
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .main-container {
+    margin: 0;
+  }
+  
+  .header {
+    margin: 0;
+    border-radius: 0;
+    padding: 12px 15px;
+  }
+  
+  .nav-tabs {
+    margin: 0;
+    border-radius: 0;
+    flex-wrap: wrap;
+  }
+  
+  .nav-tab {
+    font-size: 10px;
+    padding: 6px 12px;
+  }
+  
+  .content {
+    padding: 15px 20px;
+  }
+  
+  .photo-grid,
+  .preview-grid {
+    gap: 10px;
+  }
+  
+  .photo-card {
+    width: calc(50% - 5px);
+  }
+}

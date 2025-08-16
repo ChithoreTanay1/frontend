@@ -1,0 +1,390 @@
+#root {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 12px;
+  background: #000;
+  min-height: 100vh;
+}
+
+/* Xbox-style main container */
+.main-container {
+  background: radial-gradient(ellipse at center top, #2a2a2a 0%, #1a1a1a 50%, #000000 100%);
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Xbox header with curved design */
+.header {
+  background: linear-gradient(to bottom, #f0f0f0 0%, #e0e0e0 30%, #c8c8c8 70%, #a0a0a0 100%);
+  color: #333;
+  padding: 8px 20px;
+  border: none;
+  position: relative;
+  border-radius: 0 0 50px 50px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  margin: 0 20px;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  background: linear-gradient(to bottom, #ffffff 0%, #d0d0d0 100%);
+  border-radius: 0 0 55px 55px;
+  z-index: -1;
+}
+
+.header h1 {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+  color: #333;
+  font-family: "Segoe UI", Arial, sans-serif;
+  text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+}
+
+.xbox-logo {
+  display: inline-block;
+  color: #7cb342;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.header .tagline {
+  font-size: 11px;
+  color: #666;
+  margin-top: 2px;
+}
+
+/* Curved navigation tabs */
+.nav-tabs {
+  background: linear-gradient(to bottom, #d8d8d8 0%, #c0c0c0 50%, #a8a8a8 100%);
+  border: none;
+  padding: 0;
+  margin: -10px 40px 0 40px;
+  border-radius: 25px;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.2), 0 2px 8px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+.nav-tab {
+  display: inline-block;
+  padding: 8px 18px;
+  margin: 2px;
+  background: transparent;
+  border: none;
+  font-size: 11px;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.nav-tab:hover {
+  background: rgba(255,255,255,0.3);
+  color: #000;
+}
+
+.nav-tab.active {
+  background: linear-gradient(to bottom, #7cb342 0%, #689f38 100%);
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Content area with Xbox styling */
+.content {
+  padding: 25px 40px;
+  background: transparent;
+  min-height: 400px;
+}
+
+/* Upload section with Xbox game-style panel */
+.upload-section {
+  background: linear-gradient(135deg, rgba(40,40,40,0.9) 0%, rgba(20,20,20,0.95) 100%);
+  border: 2px solid #444;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+.upload-section::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  background: linear-gradient(45deg, #666 0%, #333 50%, #666 100%);
+  border-radius: 16px;
+  z-index: -1;
+}
+
+.upload-section h2 {
+  font-size: 16px;
+  color: #7cb342;
+  margin: 0 0 12px 0;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.upload-description {
+  color: #ccc;
+  margin-bottom: 15px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Xbox-style file input */
+.file-input {
+  background: linear-gradient(to bottom, #333 0%, #222 100%);
+  border: 2px solid #555;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: #ccc;
+  font-size: 12px;
+  width: 350px;
+  cursor: pointer;
+}
+
+.file-input:hover {
+  border-color: #7cb342;
+  background: linear-gradient(to bottom, #444 0%, #333 100%);
+}
+
+/* Xbox-style buttons */
+.btn-xbox {
+  background: linear-gradient(to bottom, #7cb342 0%, #689f38 50%, #558b2f 100%);
+  border: 2px solid #689f38;
+  border-radius: 20px;
+  padding: 8px 20px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  margin: 10px 8px 0 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-xbox:hover {
+  background: linear-gradient(to bottom, #8bc34a 0%, #7cb342 50%, #689f38 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.btn-xbox:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.btn-xbox:disabled {
+  background: linear-gradient(to bottom, #666 0%, #555 100%);
+  color: #999;
+  cursor: not-allowed;
+  border-color: #555;
+  transform: none;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Results section with game showcase styling */
+.results-section, .preview-section {
+  background: linear-gradient(135deg, rgba(30,30,30,0.95) 0%, rgba(10,10,10,0.98) 100%);
+  border: 2px solid #444;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+  position: relative;
+}
+
+.results-section::before, .preview-section::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  background: linear-gradient(45deg, #555 0%, #333 50%, #555 100%);
+  border-radius: 16px;
+  z-index: -1;
+}
+
+.results-section h2, .preview-section h2 {
+  font-size: 16px;
+  color: #7cb342;
+  margin: 0 0 15px 0;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+  border-bottom: 2px solid #444;
+  padding-bottom: 8px;
+}
+
+/* Photo grid with Xbox Live tile styling */
+.photo-grid, .preview-grid {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.photo-card {
+  width: 200px;
+  background: linear-gradient(135deg, rgba(50,50,50,0.9) 0%, rgba(30,30,30,0.95) 100%);
+  border: 2px solid #555;
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+}
+
+.photo-card:hover {
+  border-color: #7cb342;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 2px solid #444;
+}
+
+.photo-info {
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+.photo-filename {
+  font-weight: bold;
+  color: #ccc;
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+
+.photo-score {
+  color: #7cb342;
+  background: linear-gradient(to bottom, rgba(124,179,66,0.2) 0%, rgba(124,179,66,0.1) 100%);
+  border: 1px solid #7cb342;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* Ranking medals */
+.ranking-medal {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  color: black;
+  border: 2px solid;
+}
+
+.medal-1 { background: #ffd700; border-color: #ffed4a; }
+.medal-2 { background: #c0c0c0; border-color: #e5e5e5; }
+.medal-3 { background: #cd7f32; border-color: #deb887; }
+
+/* Preview items */
+.preview-item {
+  width: 160px;
+  text-align: center;
+}
+
+.preview-item img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 2px solid #444;
+}
+
+.preview-name {
+  font-size: 10px;
+  color: #999;
+  margin-top: 5px;
+  word-break: break-all;
+}
+
+/* Help section styling */
+.help-content {
+  color: #ccc;
+  line-height: 1.6;
+  font-size: 12px;
+}
+
+.help-content h3 {
+  font-size: 14px;
+  color: #7cb342;
+  margin: 20px 0 10px 0;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.help-content p {
+  margin-bottom: 10px;
+}
+
+/* Footer with Xbox branding */
+.footer {
+  background: linear-gradient(to bottom, #333 0%, #222 50%, #111 100%);
+  border-top: 2px solid #444;
+  padding: 12px 20px;
+  font-size: 10px;
+  color: #999;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.footer a {
+  color: #7cb342;
+  text-decoration: none;
+  margin: 0 5px;
+}
+
+.footer a:hover {
+  color: #8bc34a;
+  text-decoration: underline;
+}
+
+/* Status messages */
+.status-message {
+  color: #999;
+  font-size: 11px;
+  margin-left: 12px;
+  font-style: italic;
+}
+
+.empty-state {
+  color: #666;
+  font-style: italic;
+  text-align: center;
+  padding: 30px;
+  border: 2px dashed #444;
+  border-radius: 10px;
+  margin: 20px 0;
+}
